@@ -1,0 +1,28 @@
+import type { Fighter } from './index'
+export default {
+  name: 'Chispa',
+  color: '#ffb718',
+  weight: 1,
+  speed: 7.3,
+  accel: 1.35,
+  jump: 16,
+  power: 1,
+  reach: 1,
+  lift: 19,
+  size: 1,
+  id: 'chispa',
+  special: {
+    description: 'Avanza rodando y golpea a ambos lados.',
+    effect: 'roll',
+    name: 'Embestida rodante',
+    dash: 13,
+    rise: 5,
+    reach: 71,
+    damage: 12,
+    wind: 7,
+    active: 14,
+    lag: 19,
+    spin: true,
+    radial: true,
+  },
+} satisfies Fighter

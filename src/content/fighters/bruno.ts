@@ -1,0 +1,28 @@
+import type { Fighter } from './index'
+export default {
+  name: 'Bruno',
+  color: '#58adff',
+  weight: 1.15,
+  speed: 5.6,
+  accel: 0.87,
+  jump: 14,
+  power: 1.12,
+  reach: 1.08,
+  lift: 18,
+  size: 1.22,
+  id: 'bruno',
+  special: {
+    description: 'Sacude el suelo a tu alrededor.',
+    effect: 'quake',
+    name: 'Golpe sísmico',
+    dash: 1,
+    rise: 0,
+    reach: 141,
+    damage: 20,
+    wind: 19,
+    active: 6,
+    lag: 26,
+    spin: false,
+    radial: true,
+  },
+} satisfies Fighter

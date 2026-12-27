@@ -1,0 +1,28 @@
+import type { Fighter } from './index'
+export default {
+  name: 'Pincho',
+  color: '#27e3aa',
+  weight: 1.08,
+  speed: 6.45,
+  accel: 1.1,
+  jump: 15,
+  power: 0.93,
+  reach: 0.89,
+  lift: 18,
+  size: 1.05,
+  id: 'pincho',
+  special: {
+    description: 'Gira y protege tus flancos con púas.',
+    effect: 'spikes',
+    name: 'Giro de púas',
+    dash: 5,
+    rise: 7,
+    reach: 99,
+    damage: 12,
+    wind: 9,
+    active: 10,
+    lag: 23,
+    spin: true,
+    radial: true,
+  },
+} satisfies Fighter

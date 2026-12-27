@@ -7,9 +7,17 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run src/tests",
+    "e2e": "playwright test",
+    "catalog": "rolldown scripts/catalog.ts --platform node -o node_modules/.tmp/catalog.mjs && node node_modules/.tmp/catalog.mjs",
+    "balance": "rolldown scripts/balance.ts -o node_modules/.tmp/balance.mjs && node node_modules/.tmp/balance.mjs",
+    "prebuild": "npm run catalog"
   },
   "dependencies": {
+    "@fontsource/bangers": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/nunito": "^6.0.1",
     "howler": "^2.2.4",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
@@ -30,6 +38,8 @@
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.3.0",
     "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
+    "rolldown": "^1.6.0",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
     "vite-plugin-pwa": "^2.0.0",

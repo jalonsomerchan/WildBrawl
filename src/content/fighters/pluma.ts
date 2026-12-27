@@ -1,0 +1,28 @@
+import type { Fighter } from './index'
+export default {
+  name: 'Pluma',
+  color: '#d38aff',
+  weight: 0.95,
+  speed: 7,
+  accel: 1.22,
+  jump: 18,
+  power: 1,
+  reach: 1.16,
+  lift: 22,
+  size: 1,
+  id: 'pluma',
+  special: {
+    description: 'Despega y alcanza a rivales lejanos.',
+    effect: 'gust',
+    name: 'Ráfaga de viento',
+    dash: 2,
+    rise: 9,
+    reach: 155,
+    damage: 14,
+    wind: 10,
+    active: 9,
+    lag: 17,
+    spin: false,
+    radial: false,
+  },
+} satisfies Fighter

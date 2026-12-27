@@ -1,0 +1,28 @@
+import type { Fighter } from './index'
+export default {
+  name: 'Rayo',
+  color: '#ff6036',
+  weight: 0.91,
+  speed: 9,
+  accel: 1.65,
+  jump: 15,
+  power: 0.94,
+  reach: 1.075,
+  lift: 19,
+  size: 1,
+  id: 'rayo',
+  special: {
+    description: 'Cruza la distancia con un golpe veloz.',
+    effect: 'bolt',
+    name: 'Ataque relámpago',
+    dash: 15,
+    rise: 0,
+    reach: 95,
+    damage: 16,
+    wind: 5,
+    active: 9,
+    lag: 10,
+    spin: false,
+    radial: false,
+  },
+} satisfies Fighter
