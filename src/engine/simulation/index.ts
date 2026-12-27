@@ -35,6 +35,7 @@ export const defaults = {
   mode: 0,
   stage: 0,
   arena: 0,
+  randomArena: false,
   lives: 3,
   minutes: 0,
   count: 2,

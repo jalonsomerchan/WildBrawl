@@ -1,3 +1,5 @@
+import { arcade } from '../content/campaign'
+import { arenas } from '../content/arenas'
 import { useEffect, useRef, useState } from 'react'
 import { Pause } from 'lucide-react'
 import { Game } from '../engine/simulation'
@@ -12,7 +14,12 @@ export function Fight({ finish }: { finish: (game: Game) => void }) {
   const { device, paused } = useUI()
   const [error, fail] = useState(false)
   const [g] = useState(() => {
-    const game = new Game(prefs().rules)
+    const { rules } = prefs()
+    const game = new Game(
+      rules.randomArena && rules.mode !== arcade
+        ? { ...rules, arena: Math.floor(Math.random() * arenas.length) }
+        : rules,
+    )
     if (game.rules.powerups && !game.rules.competitive)
       game.seed = crypto.getRandomValues(new Uint32Array(1))[0]
     return game

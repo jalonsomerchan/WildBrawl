@@ -13,6 +13,7 @@ import {
 import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'motion/react'
 import {
+  Shuffle,
   Swords,
   Crown,
   Crosshair,
@@ -452,21 +453,51 @@ function App() {
                 {page === 'maps' && (
                   <>
                     <div className="arenaTitle">
-                      <h2>{arenas[r.arena].name}</h2>
-                      <span>
-                        {arenas[r.arena].platforms.length} plataformas ·{' '}
-                        {arenas[r.arena].platforms.some((p) => p.travel) &&
-                        !r.competitive
-                          ? 'Con movimiento'
-                          : 'Fijas'}
-                      </span>
+                      {r.randomArena ? (
+                        <>
+                          <h2>Escenario aleatorio</h2>
+                          <span>
+                            Se sortea entre {arenas.length} arenas al empezar
+                            cada partida
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <h2>{arenas[r.arena].name}</h2>
+                          <span>
+                            {arenas[r.arena].platforms.length} plataformas ·{' '}
+                            {arenas[r.arena].platforms.some((p) => p.travel) &&
+                            !r.competitive
+                              ? 'Con movimiento'
+                              : 'Fijas'}
+                          </span>
+                        </>
+                      )}
                     </div>
                     <div className="cards maps">
+                      <button
+                        className={
+                          'shuffleArena' +
+                          (r.randomArena ? ' selected primary' : '')
+                        }
+                        aria-pressed={!!r.randomArena}
+                        onClick={() => update({ randomArena: true })}
+                      >
+                        <Shuffle />
+                        <span>Escenario aleatorio</span>
+                      </button>
                       {arenas.map((a, i) => (
                         <button
                           key={a.id}
-                          className={r.arena === i ? 'selected primary' : ''}
-                          onClick={() => update({ arena: i })}
+                          aria-pressed={!r.randomArena && r.arena === i}
+                          className={
+                            !r.randomArena && r.arena === i
+                              ? 'selected primary'
+                              : ''
+                          }
+                          onClick={() =>
+                            update({ arena: i, randomArena: false })
+                          }
                         >
                           <div
                             style={{

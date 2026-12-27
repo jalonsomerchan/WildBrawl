@@ -550,7 +550,7 @@ nav button {
   margin-top: 0.32em;
 }
 .maps {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 1em 0.74em;
 }
 .maps button {
@@ -725,4 +725,21 @@ nav button {
   to {
     transform: none;
   }
+}
+
+.maps button.shuffleArena {
+  grid-row: 1 / span 2;
+  justify-content: center;
+  gap: 0.85em;
+  background:
+    radial-gradient(circle at 50% 30%, #827aff, transparent 58%),
+    linear-gradient(155deg, #5038bd, #201459);
+}
+.shuffleArena svg {
+  width: 3.2em;
+  height: 3.2em;
+  filter: drop-shadow(0 0.2em #17114f);
+}
+.shuffleArena span {
+  font-size: 1.13em;
 }

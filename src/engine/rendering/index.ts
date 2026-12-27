@@ -143,6 +143,7 @@ export async function render(
     notice = host.querySelector<HTMLElement>('.notice')!,
     timer = host.querySelector<HTMLElement>('.timer')!
   const hud = host.querySelectorAll<HTMLElement>('.hud article')
+  if (r.randomArena && r.mode !== arcade) notice.textContent = arena.name
   let alertUntil = 0
   function tick() {
     if (count > 0) {

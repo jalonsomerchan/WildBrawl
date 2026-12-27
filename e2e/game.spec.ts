@@ -81,6 +81,11 @@ test('mando estándar y Steam Input virtual, reconexión y menús', async ({
   await press(13)
   await press(0)
   await expect(page.getByText('Elige escenario')).toBeVisible()
+  await press(14)
+  await press(0)
+  await expect(
+    page.getByRole('button', { name: 'Escenario aleatorio' }),
+  ).toHaveAttribute('aria-pressed', 'true')
   await press(13)
   await press(13)
   await press(0)
@@ -372,3 +377,23 @@ for (const mode of ['Arcade', 'Supervivencia']) {
     }
   })
 }
+test('escenario aleatorio con ratón y teclado, y selección manual', async ({
+  page,
+}) => {
+  await open(page)
+  for (const name of ['Entrenamiento', 'Elegir luchadores', 'Escenario'])
+    await keyboardChoose(page, name)
+  const shuffle = page.getByRole('button', { name: 'Escenario aleatorio' })
+  await shuffle.click()
+  await expect(shuffle).toHaveAttribute('aria-pressed', 'true')
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: 'test-results/aleatorio.jpg' })
+  await page.getByRole('button', { name: 'Regata aérea' }).click()
+  await expect(shuffle).toHaveAttribute('aria-pressed', 'false')
+  await keyboardChoose(page, 'Escenario aleatorio')
+  await keyboardChoose(page, '¡A luchar!')
+  await expect(page.locator('canvas')).toBeVisible()
+  await expect(page.locator('.notice')).toHaveText(
+    new RegExp('^(' + arenas.map((a) => a.name).join('|') + ')$'),
+  )
+})

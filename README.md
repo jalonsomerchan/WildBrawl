@@ -31,6 +31,8 @@ En entrenamiento el rival permanece quieto y las vidas son ilimitadas. Activa la
 
 ![Selección de arenas](docs/arenas.jpg)
 
+**Escenario aleatorio** sortea una de las catorce arenas al iniciar cada partida o revancha. El nombre aparece durante la cuenta atrás. Elige una miniatura para volver a la selección manual. Arcade mantiene el escenario de cada nivel.
+
 **Atlántida** combina dos balcones de coral y una plataforma superior que recorre el centro. **Santuario Sakura** permite subir por los dos laterales y deja el centro abierto. **Gruta de amatista** tiene dos plataformas apiladas en el centro y dos salientes bajos para volver desde los bordes. En **Regata aérea** las tres plataformas elevadas se desplazan a distintas alturas. La variante competitiva mantiene todas las superficies fijas.
 
 ## Modos y potenciadores
