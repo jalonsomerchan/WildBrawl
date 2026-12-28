@@ -1,3 +1,4 @@
+import { track } from '../analytics'
 import { arcade } from '../content/campaign'
 import { arenas } from '../content/arenas'
 import { useEffect, useRef, useState } from 'react'
@@ -24,12 +25,26 @@ export function Fight({ finish }: { finish: (game: Game) => void }) {
       game.seed = crypto.getRandomValues(new Uint32Array(1))[0]
     return game
   })
+  const counted = useRef(false)
+  const completed = useRef(false)
   useEffect(() => {
+    if (!counted.current) {
+      counted.current = true
+      track('game_start', {mode:'normal',...(g.rules.mode === arcade ? {level:g.rules.stage+1} : {})})
+      track(g.rules.mode === 3 ? 'mode_training' : g.rules.humans > 1 ? 'mode_local' : 'mode_solo',{mode:'normal'})
+    }
     const control = new AbortController()
     import('../engine/rendering')
       .then(({ render }) => {
         if (!control.signal.aborted)
           return render(ref.current!, g, control.signal, () => {
+            if (!completed.current) {
+              completed.current = true
+              const details = {mode:'normal' as const,duration_ms:g.time*1000/60,...(g.rules.mode===arcade?{level:g.rules.stage+1}:{})}
+              const outcome = g.rules.humans===1 ? (g.winner===0?'win':'loss') : undefined
+              track('game_end',{...details,outcome})
+              if (g.rules.mode===arcade && g.winner===0) track('level_complete',{...details,outcome:'win'})
+            }
             record(g)
             play('start')
             finish(g)

@@ -126,3 +126,8 @@ Publica el contenido de `dist/` en la raíz de un origen HTTPS. El repositorio c
 ## Alcance de las pruebas
 
 La validación local se realizó en Chromium. Quedan por probar Steam Deck, Steam Input real, mandos físicos, TV, navegadores móviles y dispositivos de baja potencia. Los atlas tienen 144 poses por luchador, con reutilización de algunas poses entre secuencias y variaciones de escala o detalle entre dibujos. La portada anima la ilustración por conjunto y las partículas. El control táctil usa posiciones intercambiables en dos filas. El paralaje separa el fondo ilustrado del plano de combate.
+
+
+## Analítica anónima
+
+Analítica de uso: AlonApi contabiliza aperturas y acciones de juego, navegador y tipo de dispositivo de forma agregada. No utiliza cookies de analítica ni guarda IP, User-Agent completo ni identificadores personales. Respeta las preferencias DNT y GPC. Se envían únicamente eventos y valores numéricos de juego al API central, sin credenciales ni datos de cuenta. Solo en el dominio HTTPS de producción; errores de red nunca bloquean la partida. No se estiman visitantes únicos.

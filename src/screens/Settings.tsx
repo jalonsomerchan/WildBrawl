@@ -40,6 +40,7 @@ export function Settings() {
     })
   return (
     <>
+      <p><small>Analítica de uso: AlonApi contabiliza aperturas y acciones de juego, navegador y tipo de dispositivo de forma agregada. No utiliza cookies de analítica ni guarda IP, User-Agent completo ni identificadores personales. Respeta las preferencias DNT y GPC.</small></p>
       <nav>
         {[
           'General',
